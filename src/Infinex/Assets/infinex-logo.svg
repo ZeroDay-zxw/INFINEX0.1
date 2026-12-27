@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Deep macOS Space Gray / Obsidian squircle background -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#2B2E36"/>
+      <stop offset="55%" stop-color="#191B20"/>
+      <stop offset="100%" stop-color="#0E1014"/>
+    </linearGradient>
+
+    <!-- Subtle top glass sheen -->
+    <linearGradient id="sheenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Rim highlight -->
+    <linearGradient id="rimGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <!-- Crisp brushed silver-white for the I monogram -->
+    <linearGradient id="letterGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D2D7E2"/>
+    </linearGradient>
+
+    <!-- Precision telemetry sapphire accent -->
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0A84FF"/>
+    </linearGradient>
+
+    <!-- Subtle ambient radial glow behind the I -->
+    <radialGradient id="ambientGlow" cx="50%" cy="38%" r="45%">
+      <stop offset="0%" stop-color="#0A84FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0A84FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded macOS-proportioned app icon container -->
+  <rect x="24" y="24" width="464" height="464" rx="112" ry="112" fill="url(#bgGrad)"/>
+  <rect x="24" y="24" width="464" height="464" rx="112" ry="112" fill="url(#ambientGlow)"/>
+  <rect x="24" y="24" width="464" height="232" rx="112" ry="112" fill="url(#sheenGrad)"/>
+  <rect x="26" y="26" width="460" height="460" rx="110" ry="110" fill="none" stroke="url(#rimGrad)" stroke-width="3"/>
+
+  <!-- Minimalist geometric 'I' monogram with precision telemetry bar -->
+  <!-- Top horizontal serif bar -->
+  <rect x="176" y="128" width="160" height="26" rx="13" fill="url(#letterGrad)"/>
+  <!-- Precision blue sensor node / upper stem accent -->
+  <rect x="234" y="176" width="44" height="44" rx="22" fill="url(#accentGrad)"/>
+  <!-- Main vertical precision pillar -->
+  <rect x="234" y="238" width="44" height="102" rx="14" fill="url(#letterGrad)"/>
+  <!-- Bottom horizontal serif bar -->
+  <rect x="176" y="358" width="160" height="26" rx="13" fill="url(#letterGrad)"/>
+</svg>

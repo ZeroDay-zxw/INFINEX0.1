@@ -1,0 +1,94 @@
+<Window x:Class="Infinex.TaskbarWidgetWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="INFINEX Taskbar"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        SizeToContent="Width"
+        Height="40"
+        Topmost="True"
+        FontFamily="{StaticResource AppFontFamily}"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType"
+        PreviewMouseLeftButtonDown="Window_PreviewMouseLeftButtonDown"
+        PreviewMouseMove="Window_PreviewMouseMove"
+        PreviewMouseLeftButtonUp="Window_PreviewMouseLeftButtonUp">
+
+    <!-- Pure borderless transparent hit-test surface blending directly onto Windows Taskbar -->
+    <Border Background="#01000000"
+            Padding="10,0"
+            VerticalAlignment="Stretch">
+        <Grid VerticalAlignment="Center">
+            <!-- Single-row sleek horizontal layout -->
+            <ItemsControl x:Name="SingleRowItems"
+                          VerticalAlignment="Center">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal"
+                                    Margin="7,0"
+                                    VerticalAlignment="Center">
+                            <TextBlock Text="{Binding TaskbarDisplayName}"
+                                       FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=Window}}"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       Margin="0,0,4,0"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding FormattedValue}"
+                                       FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=Window}}"
+                                       FontWeight="SemiBold"
+                                       Typography.NumeralAlignment="Tabular"
+                                       Foreground="{Binding SeverityLevel, Converter={StaticResource SeverityToBrush}}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Compact 2-row grid layout -->
+            <ItemsControl x:Name="TwoRowItems"
+                          Visibility="Collapsed"
+                          VerticalAlignment="Center">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="2" VerticalAlignment="Center"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal"
+                                    Margin="6,0.5"
+                                    VerticalAlignment="Center">
+                            <TextBlock Text="{Binding TaskbarDisplayName}"
+                                       FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=Window}}"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       Margin="0,0,4,0"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding FormattedValue}"
+                                       FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=Window}}"
+                                       FontWeight="SemiBold"
+                                       Typography.NumeralAlignment="Tabular"
+                                       Foreground="{Binding SeverityLevel, Converter={StaticResource SeverityToBrush}}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Minimal hint when user unchecked all taskbar sensors -->
+            <TextBlock x:Name="EmptyHintText"
+                       Visibility="Collapsed"
+                       Text="右键托盘勾选状态栏参数"
+                       FontSize="11"
+                       Foreground="{DynamicResource SecondaryTextBrush}"
+                       VerticalAlignment="Center"/>
+        </Grid>
+    </Border>
+</Window>
