@@ -2,7 +2,7 @@
   <img src="src/Infinex/Assets/infinex-logo.png" width="96" height="96" alt="INFINEX Logo" />
 </p>
 
-# INFINEX 0.1
+# INFINEX 0.0.1
 
 轻量、简洁、参考 macOS 视觉美学设计的 Windows 实时硬件传感器监测工具。
 
